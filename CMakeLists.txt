@@ -25,6 +25,8 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/ObjectList.msg"
   "msg/Page.msg"
   "msg/PageList.msg"
+  "msg/PenEvent.msg"
+  "msg/PenEventList.msg"
   "msg/ProjectionCorners.msg"
   "msg/ProjectionMapping.msg"
   "srv/AddTrainingData.srv"
@@ -35,14 +37,9 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "srv/UpdateModel.srv"
   DEPENDENCIES std_msgs geometry_msgs
  )
-# uncomment the following section in order to fill in
-# further dependencies manually.
-# find_package(<dependency> REQUIRED)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
-  # The license is declared once in package.xml; the files carry no copyright headers, so
-  # the copyright linter is skipped. The package contains no C++ code to run cpplint on.
   set(ament_cmake_copyright_FOUND TRUE)
   set(ament_cmake_cpplint_FOUND TRUE)
   ament_lint_auto_find_test_dependencies()

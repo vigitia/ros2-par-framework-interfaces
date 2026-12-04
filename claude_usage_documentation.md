@@ -14,6 +14,41 @@ The authorship of the code is also marked in the source:
 - `Written with the help of Claude Code` on functions or lines it added or changed in
   human-written files.
 
+## 2026-12-04: `Object` names the model and the prompt of a detection
+
+### What changed
+`Object.msg` has two new fields: `model_name`, the model file that produced the detection, and
+`prompt`, what the model was prompted with (for a visual prompt the folder of example images),
+empty for a model without a prompt.
+
+### Why / alternatives
+The object detector runs a second model next to its main one, YOLOE prompted with example images
+of taught objects, and consumers need to tell its detections apart (e.g. a prompted detection is
+less reliable than a trained one).
+- One field with a fixed set of sources (`model` / `visual_prompt`): rejected, it says less than
+  the model and prompt themselves, and a text prompt or another model would need new values.
+
+## 2026-12-02: Pen tracking messages `PenEvent`, `PenEventList`
+
+### What changed
+New messages for the pen tracking node `tiptrack`, registered in `rosidl_generate_interfaces()`; no new
+dependency. `PenEventList` holds all pen tips of one set of synchronized camera frames. Each `PenEvent` has a
+tracking id, a state (`HOVER` or `DRAW`) and the fused position in projector pixels.
+
+### Why / alternatives
+The pen is fused in projector pixels because that is where the original TipTrack pairs the pen tips its
+cameras see, and what a drawing app needs. Without a projection mapping the cameras can't be fused, so
+`tiptrack` requires one per camera, as the original requires its calibration; it is an exception to the
+framework's rule that a node which can run uncalibrated always publishes camera pixels.
+- Per-camera observations (camera name, raw camera pixel, state, confidence) in every `PenEvent`, with a
+  `has_projector_pixel` flag, so the node also publishes uncalibrated: rejected because no node reads the
+  camera pixels, and uncalibrated every camera's sighting would be a separate, unfused pen event.
+- A surface position in metres with its own flag (like `Gesture.position`): rejected, because the fusion
+  doesn't need it and every consumer of pen events draws in projector pixels; it can be added once one
+  needs it.
+- Only `HOVER` and `DRAW`: the CNN has two outputs, so TipTrack's other states (`hover_far`,
+  `undefined`) never come from a prediction.
+
 ## 2026-11-18: unused VIGITIA services removed, `sensor_msgs` dropped
 
 ### What changed
