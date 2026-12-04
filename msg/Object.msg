@@ -36,3 +36,10 @@ geometry_msgs/Point[] hull_contour
 geometry_msgs/Point center_3d
 # hull_contour on its rays at the top surface's depth, same order. Empty whenever center_3d is 0.
 geometry_msgs/Point[] hull_contour_3d
+
+# The model file that produced this detection, e.g. yolo26n-seg.pt, a trained model or yoloe-26n-seg.pt
+string model_name
+
+# What the model was prompted with, e.g. for a visual prompt the folder of example images it was made from.
+# Empty for a model without a prompt.
+string prompt
